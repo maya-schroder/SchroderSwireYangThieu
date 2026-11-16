@@ -10,8 +10,8 @@ id = "01a1e4ef-c8c5-0fdd-e263-7f197635d3ec"
 dashboard_url = "https://connect.posit.cloud/mayaschroder/content/01a1e4ef-c8c5-0fdd-e263-7f197635d3ec"
 direct_url = "https://01a1e4ef-c8c5-0fdd-e263-7f197635d3ec.share.connect.posit.cloud"
 logs_url = "https://connect.posit.cloud/mayaschroder/content/01a1e4ef-c8c5-0fdd-e263-7f197635d3ec/history"
-deployed_at = "2026-11-16T15:20:44.323Z"
-bundle_id = "01a1e4f1-ec9a-0b2d-abab-0499378f490f"
+deployed_at = "2026-11-16T19:41:22.276Z"
+bundle_id = "01a1e5e0-8a72-fb50-1ca7-3cd8f9e31ba2"
 files = [
     ".posit/publish/app-PLQP.toml",
     ".posit/publish/deployments/deployment-K790.toml",
@@ -66,7 +66,8 @@ requirements = [
     "folium==0.20.0\r",
     "seaborn==0.13.2\r",
     "matplotlib==3.11.2\r",
-    "statsmodels==0.15.0",
+    "statsmodels==0.15.0\r",
+    "mapclassify",
 ]
 
 [connect_cloud]

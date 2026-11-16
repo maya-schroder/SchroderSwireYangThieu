@@ -588,8 +588,7 @@ def server(input, output, session):
             xticks=[2022, 2023, 2024],
         )
         sns.move_legend(
-            g, title='Fire Risk', loc='upper left', frameon=True,
-            bbox_to_anchor=(0.9, 1), facecolor="#FFFEFE"
+            g, title='Fire Risk', loc='upper right', frameon=True, facecolor="#FFFEFE"
         )
         return g.figure
 
