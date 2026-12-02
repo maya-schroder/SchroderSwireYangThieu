@@ -20,6 +20,7 @@ Current scripts included in our repo are as follows:
 * `cfp_general_plan_data_scrape.ipynb` scrapes the California Fair Plan general plan PDF data to create a CSV
 * `cfp_risk_exposure.ipynb` scrapes the California Fair Plan exposure and risk PDF data to create a CSV
 * `County_Exploratory_Analysis.ipynb` builds a county-level table (Fair Plan policy growth 2022-2024, 2022 median income, and acres burned 2022-2024) and uses it for our exploratory figures and summary table: income vs. policy growth, acres burned vs. policy growth, a summary table by income group, and policy trends by income group. 
+* `County_Validation_Analysis.ipynb` tests the patterns from our exploratory analysis using the county table: regressions of Fair Plan policy growth on income and on acres burned (separately and together), a check without the four smallest counties, and correlations of income with acres burned.
 * `fire_income_connect.ipynb` join the wildfire and ACS income data to create a preliminary map showing the overlap. We will expand on this in the next couple weeks.
 * `Income_CalFAIR_Redux.R` joins the California Fair Plan CSV files and the ACS CSVs to compare Fair Plan policies and income by county
 * `Spatial-VectorData.ipynb` is a script created by John Fay to share spatial data basics in Python. We are using this for reference.
@@ -33,9 +34,9 @@ Scripts in the `App` folder compile our data for the dashboard. These include sp
 
 Ensure when running the dashboard code that you have it connected back to your path where  `app.py` sits.
 
-You can also access the dashboard via this [link](https://duke.is/SSYTApp).
+You can also access the dashboard via this [link](https://duke.is/SSYTApp). Following our peer review on 11/12, we cleaned up our figures in our dashboard and added contextual information around each figure. We also added context at the beginning to explain the FAIR Plan and how it operates in California.
 
-**A note on AI use in our dashboard:** Before creating our dashboard, all the code for underlying maps and charts was written by us for intermediate steps in building out our final product. We used AI to help adapt code to dashboard settings including distinguishing between interactive and static diagrams. The underlying product is all our own work, but AI helped with de-bugging and organizing app code. Additionally, AI helped with the formatting of the dashboard and provided code to make it look much cleaner and nicer. Our initial version was very sterile and simple, so AI helped us make it look more interesting. All underlying work continues to be our own.
+**A note on AI use in our dashboard:** Before creating our dashboard, all the code for underlying maps and charts was written by us for intermediate steps in building out our final product. We used AI to help adapt code to dashboard settings including distinguishing between interactive and static diagrams. The underlying product is all our own work, but AI helped with de-bugging and organizing app code. Additionally, AI helped with the formatting of the dashboard to enable an improved user experience. All underlying work continues to be our own. 
 
 
 ## Data Dictionary 
@@ -54,4 +55,4 @@ The county table (`County_Income_CFP_Fire_2022_2024.csv`, from `County_Explorato
 * **income_group** splits the counties into three equal-sized groups by 2022 median income (Lower, Middle, Higher income)
 
 
-README last updated 11/16/2026.
+README last updated 12/1/2026.
