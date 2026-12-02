@@ -180,6 +180,47 @@ income_fair_plan_data = income_fair_plan_data.assign(
 income_colors_3yr = {2022: '#088F8F', 2023: '#00FF7F', 2024: '#B4C424'}
 income_colors_2yr = {2023: '#00FF7F', 2024: '#B4C424'}
 
+# ---- Income group vs. FAIR Plan ----
+income_fair_plan_groups = (
+    county_income[['county', 'year', 'Median_income', 'policies']]
+    .sort_values(['county', 'year'])
+    .reset_index(drop=True)
+)
+
+income_tiers = pd.qcut(
+    county_income.loc[county_income['year'] == 2022].set_index('county')['Median_income'],
+    q=3,
+    labels=['Lower income', 'Middle income', 'Higher income'],
+)
+
+income_fair_plan_groups['income_group'] = (
+    income_fair_plan_groups['county'].map(income_tiers)
+)
+
+income_group_policies = (
+    income_fair_plan_groups
+    .pivot_table(index='income_group', columns='year', values='policies',
+                 aggfunc='sum', observed=True)
+    .reset_index()
+)
+
+income_group_index = income_group_policies.copy()
+for yr in [2022, 2023, 2024]:
+    income_group_index[yr] = income_group_policies[yr] / income_group_policies[2022] * 100
+
+income_group_trend = income_group_index.melt(
+    id_vars='income_group', var_name='year', value_name='policies_index'
+)
+income_group_trend['year'] = income_group_trend['year'].astype(int)
+
+income_group_colors = {
+    'Lower income': "#C09E80",
+    'Middle income': "#C58146",
+    'Higher income': "#B45B0D",
+}
+
+
+
 #inserting file paths for the wildifre and income connect
 fire_data = pd.read_csv(processed_fldr / 'fire_by_county_2022_2024.csv')
 income_data = pd.read_csv(processed_fldr / 'County_Income_CFP_2022_2024.csv')
@@ -499,6 +540,16 @@ app_ui = ui.page_fluid(
             ui.output_plot("income_enrollment_chart"),
         ),
         figure_card(
+            "FAIR Plan policies by county income group",
+            "Counties are split into three equal-sized groups by their 2022 median "
+            "household income. Groups stay fixed across years. Policies are added up "
+            "within each group and indexed to 2022, so every group starts at 100.",
+            "A line above 100 means enrollment has grown since 2022. Higher-income "
+            "counties saw the fastest growth by 2024, while middle-income counties "
+            "grew the least.",
+            ui.output_plot("income_trend_chart"),
+        ),
+        figure_card(
             "Median income and wildfire perimeters",
             "The map compares median income and wildfires. Counties are shaded by "
             "median household income, and the red shapes are that year's CAL FIRE "
@@ -515,6 +566,23 @@ app_ui = ui.page_fluid(
             ),
             ui.output_ui("income_fire_map"),
             full_screen=True,
+        ),
+        figure_card(
+            "Distribution of acres burned",
+            "Each bar counts the counties whose total acres burned from 2022 to 2024 "
+            "fall in that range.",
+            "Most counties are bunched near zero, with one county far above the rest. "
+            "This skew is why the next chart and the wildfire regression use a log scale.",
+            ui.output_plot("acres_hist_chart"),
+        ),
+        figure_card(
+            "Distribution of log acres burned",
+            "The same counties on a log scale (log of acres burned + 1), which spreads "
+            "out the counties bunched near zero. This is the measure used in the "
+            "wildfire regression below.",
+            "The bar at 0 is the five counties with no acres burned from 2022 to 2024. "
+            "They sit apart from the rest, so they can pull a fitted line on their own.",
+            ui.output_plot("log_acres_hist_chart"),
         ),
         figure_card(
             "Income and FAIR Plan enrollment growth: Regression Analysis",
@@ -574,6 +642,22 @@ def server(input, output, session):
             facecolor="#FFFEFE"
     )
 
+        return g.figure
+    @render.plot
+    def income_trend_chart():
+        g = sns.relplot(
+            data=income_group_trend,
+            x='year', y='policies_index', hue='income_group',
+            palette=income_group_colors, kind='line', marker='o',
+        ).set(
+            xlabel='Year',
+            ylabel='Policies (2022 = 100)',
+            xticks=[2022, 2023, 2024],
+        )
+        sns.move_legend(
+            g, title='Income Group', loc='upper left', frameon=True,
+            bbox_to_anchor=(0.9, 1), facecolor="#FFFEFE"
+        )
         return g.figure
 
     @render.plot
@@ -635,7 +719,33 @@ def server(input, output, session):
     def income_fire_map():
         m = build_map(int(input.map_year()))
         return ui.HTML(m._repr_html_())
+    
+    @render.plot
+    def acres_hist_chart():
+        g = sns.displot(
+            data=trends_data,
+            x='acres_burned_total',
+            color="#26268B",
+        ).set(
+            xlabel='Acres burned, 2022-2024',
+            ylabel='Number of counties',
+        )
+        g.ax.xaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.0f}"))
+        g.ax.tick_params(axis='x', rotation=45)
+        return g.figure
 
+    @render.plot
+    def log_acres_hist_chart():
+        g = sns.displot(
+            data=trends_data,
+            x='log_acres',
+            color="#26268B",
+        ).set(
+            xlabel='Log of (acres burned + 1), 2022-2024',
+            ylabel='Number of counties',
+        )
+        return g.figure
+    
     @render.data_frame
     def income_reg_table():
         return render.DataGrid(tidy_ols(m_income, income_labels), width="100%")
