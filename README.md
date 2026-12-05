@@ -17,7 +17,6 @@ Current scripts included in our repo are as follows:
 * `ACS_County_Income.ipynb` pulls in ACS income data for 2021-2024, looking at median income on a county level. We save the API pull as a CSV in our `raw` data folder.
 * `CA_FAIR_Plan_Analysis.R` reviews and analyzes California Fair Plan enrollment over time, creating CSVs that organize trends.
 * `cal_fire_shapefiles.ipynb` analyzes California wildfire shapefiles. 
-* `Central_Analysis.ipynb` puts every model result we report in one notebook, reading only from `data/processed`: data checks, acres burned vs. income, policy growth vs. acres burned and vs. income (including year by year), exposure per policy vs. income, and growth by income group. The parts from Nigel's `Statistical Analysis Code Scripts.R` are redone in Python so the whole team can read them, and they match his saved tables (`Statistical_Results.csv`, `Sensitivity_Analysis.csv`, `Income_Group_Growth_Summary.csv`).
 * `cfp_general_plan_data_scrape.ipynb` scrapes the California Fair Plan general plan PDF data to create a CSV
 * `cfp_risk_exposure.ipynb` scrapes the California Fair Plan exposure and risk PDF data to create a CSV
 * `County_Exploratory_Analysis.ipynb` builds a county-level table (Fair Plan policy growth 2022-2024, 2022 median income, and acres burned 2022-2024) and uses it for our exploratory figures and summary table: income vs. policy growth, acres burned vs. policy growth, a summary table by income group, and policy trends by income group. 
@@ -30,17 +29,22 @@ Scripts in the `old` folder are scripts we wrote when processing and joining the
 
 **A note on AI use in our county notebooks:** Our course taught geospatial work in Python but statistics mostly in R. We built these notebooks in Python, so we used AI along the way. It helped write parts of the code, mainly by translating the stats from R into Python, and helped clean up and debug the rest. The analysis itself is our own, and we checked the results against our original R output.
 
-### Dashboard Scripts
-Scripts in the `App` folder compile our data for the dashboard. These include spatial scripts and non-spatial data analysis. If running dashboard scripts, please see **app.py** for the full dashboard to run. You can run the dashboard from an activated environment by using the code `shiny run --reload app.py`. The activated environment requires that you have `shiny` installed in your Python environment. You can create this environment by running:
+## App
+Scripts in the `App` folder are old scripts that produced intermediate outputs as we prepared our dashboards. These scripts include data analysis included in our final submission, as well as an outdated version of the dashboard that we presented for the class. We have since updated the dashboard to include additional findings and follow a better structure. 
+
+Following our peer review on 11/12, we cleaned up our figures in our dashboard and added contextual information around each figure. We also added context at the beginning to explain the FAIR Plan and how it operates in California. Following our class presentation on 11/19, we added additional views to our dashboard, refined the structure and flow of material, and cleaned up the dashboard language.
+
+
+## Final Submission
+Our final submission consists of two files: `app.py`, which is our dashboard script, and `Central_Analysis.ipynb` which provides additional statistical analysis and data review. We did not want our dashboard overcrowded with this information. Specifically, `Central_Analysis.ipynb` puts every model result we report in one notebook, reading only from `data/processed`: data checks, acres burned vs. income, policy growth vs. acres burned and vs. income (including year by year), exposure per policy vs. income, and growth by income group. The parts from Nigel's `Statistical Analysis Code Scripts.R` are redone in Python so the whole team can read them, and they match his saved tables (`Statistical_Results.csv`, `Sensitivity_Analysis.csv`, `Income_Group_Growth_Summary.csv`).
+
+If running the dashboard script, please see **app.py** for the full dashboard to run. You can run the dashboard from an activated environment by using the code `shiny run --reload app.py`. The activated environment requires that you have `shiny` installed in your Python environment. You can create this environment by running:
 
 ` conda create -n env700-shiny -c conda-forge python=3.12 shiny geopandas pandas matplotlib seaborn folium mapclassify jupyterlab ipykernel ipywidgets` 
 
 Ensure when running the dashboard code that you have it connected back to your path where  `app.py` sits.
 
-You can also access the dashboard via this [link](https://duke.is/SSYTApp). Following our peer review on 11/12, we cleaned up our figures in our dashboard and added contextual information around each figure. We also added context at the beginning to explain the FAIR Plan and how it operates in California.
-
 **A note on AI use in our dashboard:** Before creating our dashboard, all the code for underlying maps and charts was written by us for intermediate steps in building out our final product. We used AI to help adapt code to dashboard settings including distinguishing between interactive and static diagrams. The underlying product is all our own work, but AI helped with de-bugging and organizing app code. Additionally, AI helped with the formatting of the dashboard to enable an improved user experience. All underlying work continues to be our own. 
-
 
 ## Data Dictionary 
 We do not have a single CSV that stores all of our data, but general key terms associated with our processed data can be found here:
@@ -58,4 +62,4 @@ The county table (`County_Income_CFP_Fire_2022_2024.csv`, from `County_Explorato
 * **income_group** splits the counties into three equal-sized groups by 2022 median income (Lower, Middle, Higher income)
 
 
-README last updated 12/4/2026.
+README last updated 12/5/2026.
