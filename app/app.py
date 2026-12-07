@@ -619,7 +619,7 @@ def figure_card(title, context, how_to_read, *outputs, theme='neutral', **kwargs
         ui.card_header(title),
         ui.div(
             ui.p(context),
-            ui.p(ui.strong("Figure Description: "), how_to_read, class_="how-to"),
+            ui.p(ui.strong("Note: "), how_to_read, class_="how-to"),
             class_="context",
         ),
         *outputs,
@@ -716,8 +716,8 @@ app_ui = ui.page_fluid(
         ui.div(
             ui.h1("Wildfire, income, and California FAIR Plan enrollment"),
             ui.p(
-                "The California FAIR Plan is the state's fire insurer of last resort, "
-                "covering property owners who can't get a policy on the private market. "
+                "The California FAIR Plan is the state's fire insurer of last resort that "
+                "covers property owners who can't get a policy on the private market. "
                 "This dashboard compares how FAIR Plan enrollment changed across "
                 "California counties from 2022 to 2024 compared to wildfire acreage "
                 "and median household income."
@@ -774,10 +774,10 @@ app_ui = ui.page_fluid(
                 "FAIR Plan policies by fire risk level",
                 "Each year, counties are sorted into four equal-sized groups by the "
                 "total acres burned in that year. Policies are added up within each group "
-                "and indexed to 2022, so every group starts at 100.",
+                "and indexed to 2022 so every group starts at 100.",
                 "A line above 100 means enrollment has grown since 2022. Compare whether "
                 "the higher-risk groups rise faster than the lower-risk ones. Groups are "
-                "re-sorted every year, so a county can move between them.",
+                "re-sorted every year so a county can move between them.",
                 ui.output_plot("risk_trend_chart"),
                 theme='fire',
             ),
@@ -800,8 +800,8 @@ app_ui = ui.page_fluid(
             figure_card(
                 "Median income vs. percent change in enrollment",
                 "This chart looks at whether the rate of FAIR Plan growth differs "
-                "between lower- and higher-income counties. It shows year-over-year change, "
-                "starting in 2023.",
+                "between lower- and higher-income counties. It shows year-over-year change"
+                "beginning  in 2023.",
                 "The year in this case reflects the end year, with 2023 representing percent change in Fair Plan enrollment from 2022 to 2023.",
                 ui.output_plot("income_enrollment_chart"),
                 theme='income',
@@ -824,16 +824,15 @@ app_ui = ui.page_fluid(
             card_pair(
                 figure_card(
                     "Distribution of acres burned",
-                    "Each bar counts the counties whose total acres burned from 2022 to 2024 "
-                    "fall in that range.",
-                    "Most counties are bunched near zero, with one county far above the rest. "
+                    "Each bar counts the counties whose total acres burned from 2022 to 2024.",
+                    "Most counties are bunched near zero with one county far above the rest. "
                     "This skew is why the next chart and the wildfire regression use a log scale.",
                     ui.output_plot("acres_hist_chart"),
                     theme='fire',
                 ),
                 figure_card(
                     "Distribution of log acres burned",
-                    "The same counties on a log scale (log of acres burned + 1), which spreads "
+                    "The same counties on a log scale (log of acres burned + 1) which spreads "
                     "out the counties bunched near zero. This is the measure used in the "
                     "wildfire regression below.",
                     "The bar at 0 is the five counties with no acres burned from 2022 to 2024. "
@@ -843,9 +842,9 @@ app_ui = ui.page_fluid(
                 ),
             ),
             figure_card(
-                "Income and FAIR Plan enrollment growth: regression analysis",
+                "Income and FAIR Plan enrollment growth regression analysis",
                 "This model estimates how FAIR Plan enrollment growth changes with county "
-                "median income, using ordinary least squares.",
+                "median income using ordinary least squares.",
                 "The coefficient on income is the expected change in enrollment growth "
                 "(percentage points) for each additional $10,000 of median income.",
                 ui.output_data_frame("income_reg_table"),
@@ -853,9 +852,9 @@ app_ui = ui.page_fluid(
                 theme='income',
             ),
             figure_card(
-                "Wildfire risk and FAIR Plan enrollment growth: regression analysis",
+                "Wildfire risk and FAIR Plan enrollment growth regression analysis",
                 "This model estimates how FAIR Plan enrollment growth changes with wildfire "
-                "acreage, using ordinary least squares.",
+                "acreage using ordinary least squares.",
                 "The coefficient on acres is the expected change in enrollment growth "
                 "for each 1 percent increase in wildfire acreage.",
                 ui.output_data_frame("fire_reg_table"),
