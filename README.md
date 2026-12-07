@@ -42,7 +42,11 @@ If running the dashboard script, please see **app.py** for the full dashboard to
 
 ` conda create -n env700-shiny -c conda-forge python=3.12 shiny geopandas pandas matplotlib seaborn folium mapclassify jupyterlab ipykernel ipywidgets` 
 
-Ensure when running the dashboard code that you have it connected back to your path where  `app.py` sits.
+Ensure when running the dashboard code that you have it connected back to your path where  `app.py` sits. When running in MiniForge, be sure to start with `conda activate env700-shiny` (replace with the name of your shiny kernel). Then, you may need to run your code as follows:
+
+` shiny run --reload FILE PATH HERE\app.py `
+
+Once application start-up is complete, ctrl + click on the http link to see the full dashboard.
 
 **A note on AI use in our dashboard:** Before creating our dashboard, all the code for underlying maps and charts was written by us for intermediate steps in building out our final product. We used AI to help adapt code to dashboard settings including distinguishing between interactive and static diagrams. The underlying product is all our own work, but AI helped with de-bugging and organizing app code. Additionally, AI helped with the formatting of the dashboard to enable an improved user experience. All underlying work continues to be our own. 
 
@@ -62,4 +66,4 @@ The county table (`County_Income_CFP_Fire_2022_2024.csv`, from `County_Explorato
 * **income_group** splits the counties into three equal-sized groups by 2022 median income (Lower, Middle, Higher income)
 
 
-README last updated 12/5/2026.
+README last updated 12/7/2026.
