@@ -44,7 +44,7 @@ If running the dashboard script, please see **app.py** for the full dashboard to
 
 Ensure when running the dashboard code that you have it connected back to your path where  `app.py` sits. When running in MiniForge, be sure to start with `conda activate env700-shiny` (replace with the name of your shiny kernel). Then, you may need to run your code as follows:
 
-` shiny run --reload FILE PATH HERE\app.py `
+` shiny run --reload FILE PATH HERE\app.py `  
 
 Once application start-up is complete, ctrl + click on the http link to see the full dashboard.
 
